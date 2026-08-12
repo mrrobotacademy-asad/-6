@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr Robot Academy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+    :root {
+      --yellow: #FFCE00;
+      --yellow-deep: #F2B800;
+      --ink: #141210;
+      --ink-2: #1f1c18;
+      --panel: #0d0c0a;
+      --panel-2: #17140f;
+      --line: rgba(20, 18, 16, .18);
+      --code-line: #2a251c;
+      --good: #2ee6a6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ===== خلفية معدنية خفيفة تحاكي شكل اللوجو ===== */
+    .frame {
+      margin: 18px;
+      min-height: calc(100vh - 36px);
+      border: 5px solid var(--ink);
+      border-radius: 26px;
+      background:
+        radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, .25), transparent 60%),
+        var(--yellow);
+      position: relative;
+      overflow: hidden;
+      padding: 56px 20px 70px;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(135deg, rgba(20, 18, 16, .035) 0 2px, transparent 2px 26px);
+      pointer-events: none;
+    }
+
+    /* ===== الهيدر / اللوجو ===== */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .robot {
+      width: 150px;
+      height: auto;
+      margin: 0 auto 6px;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(20, 18, 16, .35));
+    }
+
+    .wordmark {
+      margin: 6px 0 0;
+      line-height: .92;
+    }
+
+    .wordmark .mr {
+      display: block;
+      font-weight: 800;
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+
+    .wordmark .robot-word {
+      display: block;
+      font-weight: 900;
+      font-size: clamp(3.4rem, 13vw, 5.6rem);
+      letter-spacing: -.01em;
+      color: var(--ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px auto 4px;
+      max-width: 420px;
+    }
+
+    .divider span.line {
+      flex: 1;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+
+    .divider span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+      flex: none;
+    }
+
+    .academy {
+      font-weight: 700;
+      letter-spacing: .5em;
+      text-transform: lowercase;
+      font-size: .95rem;
+      color: var(--ink);
+      padding-right: .5em;
+    }
+
+    .tagline {
+      margin: 26px auto 0;
+      max-width: 38ch;
+      color: var(--ink-2);
+      font-weight: 600;
+      opacity: .85;
+      font-size: 1.02rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .badge .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--good);
+      box-shadow: 0 0 8px var(--good);
+    }
+
+    /* ===== بطاقة الكود ===== */
+    .code-wrap {
+      max-width: 820px;
+      margin: 46px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .code-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .code-title h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .code-title p {
+      margin: 2px 0 0;
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: .9rem;
+      opacity: .8;
+    }
+
+    .code-card {
+      background: var(--panel);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 30px rgba(20, 18, 16, .28);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--panel-2);
+      border-bottom: 2px solid var(--code-line);
+    }
+
+    .code-head .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .code-head .dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .code-head .dots span:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .code-head .dots span:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .code-head .dots span:nth-child(3) {
+      background: #28c840;
+    }
+
+    .code-head .filename {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      font-size: .82rem;
+      color: #c9c2ae;
+      letter-spacing: .02em;
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      background: var(--yellow);
+      color: var(--ink);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:active {
+      transform: translateY(0);
+    }
+
+    .copy-btn.copied {
+      background: var(--good);
+      color: #08221a;
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    pre {
+      margin: 0;
+      padding: 22px 24px;
+      overflow: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .86rem;
+      line-height: 1.75;
+      color: #e7e1cf;
+      max-height: 560px;
+    }
+
+    code {
+      white-space: pre;
+    }
+
+    .tag {
+      color: #ffce00;
+    }
+
+    .attr {
+      color: #7fd6ff;
+    }
+
+    .val {
+      color: #a8f0c6;
+    }
+
+    .cmt {
+      color: #6f6a5c;
+      font-style: italic;
+    }
+
+    .txt {
+      color: #e7e1cf;
+    }
+
+    .punct {
+      color: #9c9686;
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 34px auto 0;
+      text-align: center;
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: .85rem;
+      opacity: .7;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media(max-width:600px) {
+      .frame {
+        padding: 40px 10px 50px;
+        margin: 10px;
+        border-radius: 20px;
+      }
+
+      .academy {
+        letter-spacing: .35em;
+      }
+
+      pre {
+        font-size: .78rem;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="frame">
+    <div class="hero">
+      <!-- شعار الأكاديمية مرسوم بالكامل بـ SVG (بدون أي صورة) -->
+      <svg class="robot" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a352c" />
+            <stop offset="45%" stop-color="#141210" />
+            <stop offset="100%" stop-color="#000000" />
+          </linearGradient>
+        </defs>
+        <!-- هوائي -->
+        <line x1="110" y1="16" x2="110" y2="38" stroke="url(#metal)" stroke-width="7" stroke-linecap="round" />
+        <circle cx="110" cy="14" r="11" fill="url(#metal)" />
+        <circle cx="106" cy="10" r="3" fill="#ffce00" opacity=".65" />
+        <!-- رأس -->
+        <rect x="52" y="40" width="116" height="70" rx="35" fill="url(#metal)" />
+        <ellipse cx="86" cy="75" rx="12" ry="16" fill="var(--yellow)" />
+        <ellipse cx="134" cy="75" rx="12" ry="16" fill="var(--yellow)" />
+        <!-- رقبة -->
+        <rect x="98" y="106" width="24" height="16" fill="url(#metal)" />
+        <!-- جسم -->
+        <rect x="62" y="120" width="96" height="110" rx="14" fill="url(#metal)" />
+        <!-- ذراعين -->
+        <rect x="26" y="128" width="24" height="82" rx="8" fill="url(#metal)" />
+        <rect x="170" y="128" width="24" height="82" rx="8" fill="url(#metal)" />
+        <!-- رجلين -->
+        <rect x="76" y="234" width="24" height="24" rx="5" fill="url(#metal)" />
+        <rect x="120" y="234" width="24" height="24" rx="5" fill="url(#metal)" />
+      </svg>
+
+      <div class="wordmark">
+        <span class="mr">Mr</span>
+        <span class="robot-word">Robot</span>
+      </div>
+      <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+      <div class="academy">academy</div>
+
+      <p class="tagline">هنا كل كود بنتعلمه سوا في الأكاديمية — جرّبه، عدّله، وافهم كل سطر بإيدك.</p>
+      <span class="badge"><span class="pulse"></span> · html-basics</span>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-title">
+        <div>
+          <h2>الكود </h2>
+          <p>انسخ الكود وجرّبه، وابدأ عدّل في الأسماء والعناوين وشوف الفرق</p>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="filename">index.html</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyCode()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copyLabel">نسخ الكود</span>
+          </button>
+        </div>
+        <pre id="codeBlock"><code><span class="punct">&lt;!doctype</span> <span class="attr">html</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag">html</span> <span class="attr">lang</span><span class="punct">=</span><span class="val">"ar"</span> <span class="attr">dir</span><span class="punct">=</span><span class="val">"rtl"</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag">head</span><span class="punct">&gt;</span>
+  <span class="punct">&lt;</span><span class="tag">meta</span> <span class="attr">charset</span><span class="punct">=</span><span class="val">"UTF-8"</span><span class="punct">&gt;</span>
+  <span class="punct">&lt;</span><span class="tag">meta</span> <span class="attr">name</span><span class="punct">=</span><span class="val">"viewport"</span> <span class="attr">content</span><span class="punct">=</span><span class="val">"width=device-width, initial-scale=1.0"</span><span class="punct">&gt;</span>
+  <span class="punct">&lt;</span><span class="tag">title</span><span class="punct">&gt;</span><span class="txt">صفحتي</span><span class="punct">&lt;/</span><span class="tag">title</span><span class="punct">&gt;</span>
+  <span class="cmt">&lt;!-- بيانات أساسية للمتصفح، لا تظهر داخل الصفحة --&gt;</span>
+  <span class="punct">&lt;</span><span class="tag">style</span><span class="punct">&gt;</span>
+    <span class="cmt">/* قواعد CSS: تغيّر الشكل فقط، ولا تغيّر الكلام المكتوب في الصفحة */</span>
+    <span class="tag">body</span> <span class="punct">{</span> <span class="attr">background</span><span class="punct">:</span> <span class="val">#f1f5f9</span><span class="punct">;</span> <span class="attr">font-family</span><span class="punct">:</span> <span class="val">Tahoma, Arial</span><span class="punct">;</span> <span class="attr">padding</span><span class="punct">:</span> <span class="val">22px</span><span class="punct">;</span> <span class="attr">text-align</span><span class="punct">:</span> <span class="val">center</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">main</span> <span class="punct">{</span> <span class="attr">max-width</span><span class="punct">:</span> <span class="val">720px</span><span class="punct">;</span> <span class="attr">margin</span><span class="punct">:</span> <span class="val">auto</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">h1</span> <span class="punct">{</span> <span class="attr">color</span><span class="punct">:</span> <span class="val">#0f766e</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">.products</span> <span class="punct">{</span> <span class="attr">display</span><span class="punct">:</span> <span class="val">flex</span><span class="punct">;</span> <span class="attr">flex-direction</span><span class="punct">:</span> <span class="val">row</span><span class="punct">;</span> <span class="attr">flex-wrap</span><span class="punct">:</span> <span class="val">wrap</span><span class="punct">;</span> <span class="attr">gap</span><span class="punct">:</span> <span class="val">14px</span><span class="punct">;</span> <span class="attr">justify-content</span><span class="punct">:</span> <span class="val">center</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">article</span> <span class="punct">{</span> <span class="attr">flex</span><span class="punct">:</span> <span class="val">1 1 155px</span><span class="punct">;</span> <span class="attr">background</span><span class="punct">:</span> <span class="val">white</span><span class="punct">;</span> <span class="attr">padding</span><span class="punct">:</span> <span class="val">16px</span><span class="punct">;</span> <span class="attr">border-radius</span><span class="punct">:</span> <span class="val">12px</span><span class="punct">;</span> <span class="attr">box-shadow</span><span class="punct">:</span> <span class="val">0 4px 12px #cbd5e1</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">span</span> <span class="punct">{</span> <span class="attr">font-size</span><span class="punct">:</span> <span class="val">35px</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">h2</span> <span class="punct">{</span> <span class="attr">margin</span><span class="punct">:</span> <span class="val">7px 0</span><span class="punct">;</span> <span class="attr">color</span><span class="punct">:</span> <span class="val">#115e59</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">p</span> <span class="punct">{</span> <span class="attr">margin</span><span class="punct">:</span> <span class="val">0</span><span class="punct">;</span> <span class="attr">color</span><span class="punct">:</span> <span class="val">#475569</span><span class="punct">;</span> <span class="punct">}</span>
+    <span class="tag">@media</span> <span class="punct">(</span><span class="attr">max-width</span><span class="punct">:</span> <span class="val">430px</span><span class="punct">)</span> <span class="punct">{</span> <span class="tag">article</span> <span class="punct">{</span> <span class="attr">flex-basis</span><span class="punct">:</span> <span class="val">100%</span><span class="punct">;</span> <span class="punct">}</span> <span class="punct">}</span>
+  <span class="punct">&lt;/</span><span class="tag">style</span><span class="punct">&gt;</span>
+<span class="punct">&lt;/</span><span class="tag">head</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag">body</span><span class="punct">&gt;</span>
+  <span class="cmt">&lt;!-- هذا هو المحتوى الذي يراه زائر الموقع --&gt;</span>
+  <span class="punct">&lt;</span><span class="tag">main</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag">h1</span><span class="punct">&gt;</span><span class="txt">متجر البدايات</span><span class="punct">&lt;/</span><span class="tag">h1</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag">section</span> <span class="attr">class</span><span class="punct">=</span><span class="val">"products"</span><span class="punct">&gt;</span>
+      <span class="punct">&lt;</span><span class="tag">article</span><span class="punct">&gt;&lt;</span><span class="tag">span</span><span class="punct">&gt;</span><span class="txt">📒</span><span class="punct">&lt;/</span><span class="tag">span</span><span class="punct">&gt;&lt;</span><span class="tag">h2</span><span class="punct">&gt;</span><span class="txt">دفتر أفكار</span><span class="punct">&lt;/</span><span class="tag">h2</span><span class="punct">&gt;&lt;</span><span class="tag">p</span><span class="punct">&gt;</span><span class="txt">لأفكارك الجديدة</span><span class="punct">&lt;/</span><span class="tag">p</span><span class="punct">&gt;&lt;/</span><span class="tag">article</span><span class="punct">&gt;</span>
+      <span class="punct">&lt;</span><span class="tag">article</span><span class="punct">&gt;&lt;</span><span class="tag">span</span><span class="punct">&gt;</span><span class="txt">🖍️</span><span class="punct">&lt;/</span><span class="tag">span</span><span class="punct">&gt;&lt;</span><span class="tag">h2</span><span class="punct">&gt;</span><span class="txt">قلم ملوّن</span><span class="punct">&lt;/</span><span class="tag">h2</span><span class="punct">&gt;&lt;</span><span class="tag">p</span><span class="punct">&gt;</span><span class="txt">ألوان لكل مشروع</span><span class="punct">&lt;/</span><span class="tag">p</span><span class="punct">&gt;&lt;/</span><span class="tag">article</span><span class="punct">&gt;</span>
+      <span class="punct">&lt;</span><span class="tag">article</span><span class="punct">&gt;&lt;</span><span class="tag">span</span><span class="punct">&gt;</span><span class="txt">🎒</span><span class="punct">&lt;/</span><span class="tag">span</span><span class="punct">&gt;&lt;</span><span class="tag">h2</span><span class="punct">&gt;</span><span class="txt">حقيبة صغيرة</span><span class="punct">&lt;/</span><span class="tag">h2</span><span class="punct">&gt;&lt;</span><span class="tag">p</span><span class="punct">&gt;</span><span class="txt">لترتيب أغراضك</span><span class="punct">&lt;/</span><span class="tag">p</span><span class="punct">&gt;&lt;/</span><span class="tag">article</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;/</span><span class="tag">section</span><span class="punct">&gt;</span>
+  <span class="punct">&lt;/</span><span class="tag">main</span><span class="punct">&gt;</span>
+<span class="punct">&lt;/</span><span class="tag">body</span><span class="punct">&gt;</span>
+<span class="punct">&lt;/</span><span class="tag">html</span><span class="punct">&gt;</span>
+</code></pre>
+      </div>
+      <span class="badge"><span class="pulse"></span>Prompt 1: صمّم صفحة HTML وCSS عربية بسيطة لنادي قراءة خيالي. فيها
+        عنوان، فقرة، وزر. استخدم أزرق هادئ واشرح كل جزء.</span>
+    </div>
+
+    <footer>Mr Robot Academy © — تعلّم البرمجة خطوة بخطوة</footer>
+  </div>
+
+  <script>
+    const rawCode = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحتي</title>
+  <!-- بيانات أساسية للمتصفح، لا تظهر داخل الصفحة -->
+  <style>
+    /* قواعد CSS: تغيّر الشكل فقط، ولا تغيّر الكلام المكتوب في الصفحة */
+    body { background: #f4f0ff; font-family: Tahoma, Arial; text-align: center; padding: 50px 20px; }
+    main { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 20px; }
+    h1 { color: #5b3cc4; }
+    .name { color: #8b5cf6; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- هذا هو المحتوى الذي يراه زائر الموقع -->
+  <main>
+    <p class="name">أنا سارة</p>
+    <h1>مرحبًا بكم في عالمي ✨</h1>
+    <p>أنا أتعلم تصميم المواقع خطوة بخطوة.</p>
+    <p>هذه أول صفحة HTML لي.</p>
+  </main>
+</body>
+</html>`;
+
+    function copyCode() {
+      navigator.clipboard.writeText(rawCode).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const label = document.getElementById('copyLabel');
+        btn.classList.add('copied');
+        label.textContent = 'تم النسخ ✓';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          label.textContent = 'نسخ الكود';
+        }, 1800);
+      }).catch(() => {
+        const label = document.getElementById('copyLabel');
+        label.textContent = 'حدّد وانسخ يدويًا';
+      });
+    }
+  </script>
+</body>
+
+</html>
